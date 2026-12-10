@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b26">
+<title>فال هفت‌کارته | نیت کن و کارت بکش</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#f5f0e5;--paper:#fffdf7;--ink:#18342d;--muted:#6c7b70;--green:#21483c;--gold:#bd9652;--line:#e7decb;--red:#a83c42;--shadow:0 18px 50px #263a2b18}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#e7ddc6 0,transparent 42%),var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{max-width:1050px;margin:auto;padding:22px 18px 60px}
+header{text-align:center;padding:24px 0 18px}.brand{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:700}.brand:before,.brand:after{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-size:clamp(28px,5vw,46px);margin:10px 0 5px;font-weight:800;letter-spacing:-1px}.subtitle{color:var(--muted);font-size:14px;margin:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);margin-top:22px}
+.step{display:none}.step.active{display:block;animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px;text-align:center}.section-title{text-align:center;font-size:23px;margin:8px 0 8px}.desc{text-align:center;color:var(--muted);font-size:14px;line-height:2;margin:0 auto 22px;max-width:600px}
+input{display:block;width:100%;max-width:520px;margin:0 auto 18px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #bd96521c}
+.btn{border:0;border-radius:13px;padding:13px 24px;background:var(--green);color:#fff;cursor:pointer;font-weight:700;transition:.2s;box-shadow:0 7px 18px #21483c24}.btn:hover{transform:translateY(-2px);background:#2d5a4b}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:#eee8da;color:var(--ink);box-shadow:none}.center{text-align:center}
+.note{font-size:12px;color:#8a8b7d;text-align:center;line-height:1.9;margin-top:18px}
+.deck-area{padding:18px 0 8px;text-align:center}.deck{display:flex;justify-content:center;align-items:center;gap:0;direction:ltr;height:180px;margin:15px auto 22px;max-width:360px;position:relative}
+.deck-card{width:112px;height:160px;border-radius:12px;border:3px solid #fff9e9;background:repeating-linear-gradient(45deg,#285344 0 5px,#315f50 5px 10px);box-shadow:0 8px 20px #172d252b;position:absolute;transform-origin:bottom center}
+.deck-card:before{content:"✦";position:absolute;inset:9px;border:1px solid #d6b875;border-radius:7px;color:#d6b875;display:grid;place-items:center;font-size:36px}
+.deck-card:nth-child(1){transform:rotate(-13deg) translateX(-30px)}.deck-card:nth-child(2){transform:rotate(-7deg) translateX(-15px)}.deck-card:nth-child(3){transform:rotate(0deg)}.deck-card:nth-child(4){transform:rotate(7deg) translateX(15px)}.deck-card:nth-child(5){transform:rotate(13deg) translateX(30px)}
+.progress{display:flex;gap:7px;justify-content:center;direction:ltr;margin:18px 0}.dot{width:9px;height:9px;border-radius:50%;background:#e5ddce}.dot.done{background:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:26px 0 20px}
+.slot{min-width:0;text-align:center}.slot-label{font-size:11px;color:var(--muted);margin-bottom:8px;min-height:22px}
+.playing-card{height:132px;perspective:700px;cursor:pointer;position:relative}.inner{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}.playing-card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #e4d9c4;box-shadow:0 5px 12px #1b302019;background:#fffefa}
+.back{background:repeating-linear-gradient(45deg,#285344 0 5px,#315f50 5px 10px);border:3px solid #fff9e9;outline:1px solid #d8c69d;color:#e3c681;font-size:27px}
+.front{transform:rotateY(180deg);padding:6px}.rank{font-size:23px;font-weight:800;line-height:1.2}.suit{font-size:27px;line-height:1.3}.mini{font-size:10px;margin-top:4px;color:#7c796f}.red{color:var(--red)}.black{color:#24332e}
+.slot-num{font-size:10px;color:#9a927f;margin-top:6px}
+.meanings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.meaning{background:#faf7ef;border:1px solid var(--line);border-radius:15px;padding:15px}.meaning-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.small-card{width:38px;height:50px;border-radius:6px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;line-height:1.15;flex:none}.meaning h3{font-size:14px;margin:0}.meaning p{font-size:13px;line-height:1.9;color:#58685e;margin:0}
+.result{background:#edf1e8;border:1px solid #d9e2d4;border-radius:18px;padding:20px;margin-top:20px}.result h3{margin:0 0 8px;font-size:17px}.result p{margin:0;color:#4d6155;line-height:2;font-size:14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+footer{text-align:center;color:#9a978b;font-size:11px;padding:24px 0 0;line-height:2}
+@media(max-width:650px){.cards{gap:5px}.playing-card{height:105px}.slot-label{font-size:9px}.rank{font-size:18px}.suit{font-size:21px}.mini{font-size:8px}.meanings{grid-template-columns:1fr}.panel{border-radius:18px;padding:18px 12px}.deck{height:155px}.deck-card{height:140px;width:98px}}
+@media(max-width:380px){.playing-card{height:88px}.slot-label{font-size:8px}.rank{font-size:16px}.suit{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">آیین فال هفت‌کارته</div><h1>فال پاسور هفت‌کارته</h1><p class="subtitle">نیت کن، هفت کارت بکش و تعبیرشان را بخوان</p></header>
+<main class="panel">
+<section class="step active" id="intro">
+<div class="kicker">مرحله اول · نیت</div><h2 class="section-title">آرام باش و نیت کن</h2>
+<p class="desc">چند لحظه چشم‌هایت را ببند و به نیتت فکر کن. می‌توانی موضوع نیتت را بنویسی یا آن را فقط در دلت نگه داری.</p>
+<input id="intention" maxlength="90" placeholder="موضوع نیتت (اختیاری)؛ مثلاً عشق، کار، آینده...">
+<div class="center"><button class="btn" id="start">آماده‌ام، کارت‌ها را بچین</button></div>
+<p class="note">این فال برای سرگرمی و تأمل شخصی است و پیش‌بینی قطعی آینده نیست.</p>
+</section>
+<section class="step" id="draw">
+<div class="kicker">مرحله دوم · انتخاب کارت</div><h2 class="section-title">هفت کارت برای نیت تو</h2>
+<p class="desc" id="drawText">با تمرکز روی نیتت، کارت‌ها را یکی‌یکی انتخاب کن. هر کارت فقط یک‌بار انتخاب می‌شود.</p>
+<div class="progress" id="progress"></div>
+<div class="deck-area"><div class="deck" aria-label="دسته کارت پاسور"><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div></div><div id="counter">۰ از ۷ کارت انتخاب شده</div></div>
+<div class="cards" id="slots"></div>
+<div class="center"><button class="btn" id="reveal" disabled>برگرداندن و دیدن تعبیر کارت‌ها</button></div>
+<p class="note">برای انتخاب، روی جایگاه بعدی کارت بزن.</p>
+</section>
+<section class="step" id="reading">
+<div class="kicker">مرحله سوم · تعبیر فال</div><h2 class="section-title">پیام هفت کارت تو</h2>
+<p class="desc" id="readingIntro">هر کارت یک بخش از مسیر نیتت را نشان می‌دهد.</p>
+<div class="cards" id="finalCards"></div>
+<div class="meanings" id="meanings"></div>
+<div class="result"><h3>جمع‌بندی نیت</h3><p id="summary"></p></div>
+<div class="actions"><button class="btn" id="again">گرفتن فال دوباره</button><button class="btn secondary" id="print">چاپ نتیجه</button></div>
+</section>
+</main>
+<footer>♥ ♦ ♣ ♠<br>فال پاسور هفت‌کارته · صرفاً برای سرگرمی و خوداندیشی</footer>
+</div>
+<script>
+const suits=[
+ {name:'دل',symbol:'♥',color:'red',themes:['احساسات، محبت و صمیمیت','علاقه، آشتی و پیوند عاطفی','گرمی رابطه و همراهی']},
+ {name:'خشت',symbol:'♦',color:'red',themes:['پول، فرصت و مسائل مادی','پیشرفت کاری و نتیجه تلاش','خبر یا فرصتی در امور مالی']},
+ {name:'گشنیز',symbol:'♣',color:'black',themes:['کار، تلاش و پشتکار','دوستی، همکاری و ارتباطات','رشد تدریجی و ساختن آینده']},
+ {name:'پیک',symbol:'♠',color:'black',themes:['فکر، نگرانی و تصمیم دشوار','مانع یا تأخیری که نیاز به صبر دارد','پایان یک مرحله و شروع نگاه تازه']}
+];
+const ranks=[
+ {v:'A',name:'آس',meaning:'شروعی تازه، فرصتی مهم یا اتفاقی که می‌تواند مسیر را تغییر دهد.'},
+ {v:'2',name:'دو',meaning:'دو راهی، انتخاب یا نیاز به هماهنگی با شخصی دیگر.'},
+ {v:'3',name:'سه',meaning:'رشد آرام، خبرهای کوچک و قدم‌هایی که کم‌کم نتیجه می‌دهند.'},
+ {v:'4',name:'چهار',meaning:'ثبات، پایه‌ریزی و نیاز به حفظ تعادل.'},
+ {v:'5',name:'پنج',meaning:'تغییر، جابه‌جایی یا عبور از شرایطی ناآرام.'},
+ {v:'6',name:'شش',meaning:'حرکت رو به جلو، کمک گرفتن و نزدیک شدن به خواسته.'},
+ {v:'7',name:'هفت',meaning:'صبر، بررسی نشانه‌ها و عجله نکردن در تصمیم.'},
+ {v:'8',name:'هشت',meaning:'سرعت گرفتن اتفاقات، پیام یا گفت‌وگویی مهم.'},
+ {v:'9',name:'نه',meaning:'نزدیک شدن به نتیجه و روشن‌تر شدن خواسته.'},
+ {v:'10',name:'ده',meaning:'تکمیل یک چرخه، نتیجه تلاش یا تغییر بزرگ.'},
+ {v:'J',name:'سرباز',meaning:'فردی جوان، پیغام‌رسان یا خبری که از سمت کسی می‌رسد.'},
+ {v:'Q',name:'بی‌بی',meaning:'زنی تأثیرگذار، شهود، مهربانی یا حمایت عاطفی.'},
+ {v:'K',name:'شاه',meaning:'مردی تأثیرگذار، تصمیم جدی یا شخصی با قدرت انتخاب.'}
+];
+const positions=['گذشته و ریشه نیت','وضعیت اکنون','احساسات و خواسته پنهان','مانع یا چالش','تأثیر اطرافیان','راه پیش رو','نتیجه احتمالی'];
+let deck=[],chosen=[],intention='';
+const $=id=>document.getElementById(id);
+const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function makeDeck(){deck=[];suits.forEach((s,si)=>ranks.forEach((r,ri)=>deck.push({suit:s,rank:r,id:si+'-'+ri})));for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}}
+function show(id){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function cardMarkup(c,back=false){return `<div class="playing-card ${back?'':'flipped'}"><div class="inner"><div class="face back">✦</div><div class="face front ${c.suit.color}"><div class="rank">${c.rank.v}</div><div class="suit">${c.suit.symbol}</div><div class="mini">${c.rank.name} ${c.suit.name}</div></div></div></div>`;}
+function makeSlots(){ $('slots').innerHTML=positions.map((p,i)=>`<div class="slot"><div class="slot-label">${p}</div><div class="playing-card" data-index="${i}"><div class="inner"><div class="face back">✦</div><div class="face front"></div></div></div><div class="slot-num">${faNum(i+1)}</div></div>`).join('');$('slots').querySelectorAll('.playing-card').forEach(el=>el.addEventListener('click',()=>pickCard(Number(el.dataset.index))));updateProgress();}
+function pickCard(i){if(chosen.length>=7||chosen[i])return;let c=deck.pop();chosen[i]=c;const el=$('slots').querySelector(`[data-index="${i}"]`);el.querySelector('.front').innerHTML=`<div class="rank ${c.suit.color}">${c.rank.v}</div><div class="suit ${c.suit.color}">${c.suit.symbol}</div><div class="mini">${c.rank.name} ${c.suit.name}</div>`;el.classList.add('flipped');updateProgress();if(chosen.filter(Boolean).length===7){$('reveal').disabled=false;$('drawText').textContent='هر هفت کارت انتخاب شد. حالا کارت‌ها را برگردان و تعبیرشان را بخوان.';}}
+function updateProgress(){let n=chosen.filter(Boolean).length;$('progress').innerHTML=Array.from({length:7},(_,i)=>`<span class="dot ${i<n?'done':''}"></span>`).join('');$('counter').textContent=`${faNum(n)} از ۷ کارت انتخاب شده`;}
+function interpret(c,i){let suitText=c.suit.themes[i%3];return `${c.rank.meaning} در زمینه ${c.suit.name}، پیام کارت به ${suitText} اشاره دارد. این جایگاه می‌گوید ${positionAdvice[i]}`;}
+const positionAdvice=[
+'بهتر است تجربه‌های قبلی را مرور کنی و ببینی چه چیزی تو را به این نیت رسانده است.',
+'شرایط فعلی را همان‌طور که هست ببین؛ شناخت واقعیت، قدم اول است.',
+'به خواسته واقعی خودت توجه کن و میان ترس و علاقه تفاوت بگذار.',
+'این بخش از فال یادآوری می‌کند که برای عبور از مانع، عجله و تصمیم احساسی کمکی نمی‌کند.',
+'رفتار و حرف اطرافیان را بسنج، اما انتخاب نهایی را بر اساس خواسته و منطق خودت انجام بده.',
+'یک قدم کوچک و سنجیده از منتظر ماندن یا تصمیم عجولانه بهتر است.',
+'نتیجه به انتخاب‌ها و شرایط واقعی وابسته است؛ این کارت را نشانه‌ای برای فکر کردن بدان، نه حکم قطعی.'
+];
+function reveal(){if(chosen.length!==7)return;let c=chosen;$('finalCards').innerHTML=c.map((x,i)=>`<div class="slot"><div class="slot-label">${positions[i]}</div>${cardMarkup(x)}<div class="slot-num">${x.rank.name} ${x.suit.name}</div></div>`).join('');$('meanings').innerHTML=c.map((x,i)=>`<article class="meaning"><div class="meaning-head"><div class="small-card ${x.suit.color}">${x.rank.v}<br>${x.suit.symbol}</div><h3>${faNum(i+1)}. ${positions[i]}</h3></div><p>${interpret(x,i)}</p></article>`).join('');let reds=c.filter(x=>x.suit.color==='red').length,blacks=7-reds,clubs=c.filter(x=>x.suit.name==='گشنیز').length,spades=c.filter(x=>x.suit.name==='پیک').length;let lead=reds>=4?'رنگ‌های قرمز در فال تو بیشترند؛ در تعبیر نمادین، موضوعات عاطفی و مالی پررنگ‌تر دیده می‌شوند.': 'رنگ‌های سیاه در فال تو بیشترند؛ در تعبیر نمادین، فکر کردن، صبر و تصمیم‌گیری نقش پررنگ‌تری دارند.';let extra=clubs>=3?' نشانه‌های گشنیز بر تلاش و پیگیری تأکید می‌کنند.':spades>=3?' تکرار پیک یادآور این است که با آرامش و دوراندیشی از موانع عبور کنی.':' کارت‌ها ترکیبی از چند موضوع را نشان می‌دهند؛ بهتر است همه جنبه‌ها را با هم ببینی.';$('summary').textContent=lead+extra+' این چیدمان پیش‌بینی قطعی نیست و می‌تواند فرصتی برای روشن‌تر دیدن خواسته و انتخاب‌های خودت باشد.';$('readingIntro').textContent=intention?`نیت ثبت‌شده: «${intention}» — تعبیر کارت‌ها را با شرایط واقعی خودت بسنج.`:'تعبیر هفت کارت انتخاب‌شده برای نیت تو.';show('reading');}
+$('start').addEventListener('click',()=>{intention=$('intention').value.trim();makeDeck();chosen=Array(7).fill(null);$('reveal').disabled=true;$('drawText').textContent='با تمرکز روی نیتت، کارت‌ها را یکی‌یکی انتخاب کن. هر کارت فقط یک‌بار انتخاب می‌شود.';makeSlots();show('draw');});
+$('reveal').addEventListener('click',reveal);
+$('again').addEventListener('click',()=>{chosen=[];$('intention').value='';show('intro');});
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body></html>
