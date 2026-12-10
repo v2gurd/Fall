@@ -23,6 +23,12 @@ input{display:block;width:100%;max-width:520px;margin:0 auto 18px;padding:14px 1
 .deck-card:before{content:"✦";position:absolute;inset:9px;border:1px solid #d6b875;border-radius:7px;color:#d6b875;display:grid;place-items:center;font-size:36px}
 .deck-card:nth-child(1){transform:rotate(-13deg) translateX(-30px)}.deck-card:nth-child(2){transform:rotate(-7deg) translateX(-15px)}.deck-card:nth-child(3){transform:rotate(0deg)}.deck-card:nth-child(4){transform:rotate(7deg) translateX(15px)}.deck-card:nth-child(5){transform:rotate(13deg) translateX(30px)}
 .progress{display:flex;gap:7px;justify-content:center;direction:ltr;margin:18px 0}.dot{width:9px;height:9px;border-radius:50%;background:#e5ddce}.dot.done{background:var(--gold)}
+.deck-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:7px;margin:22px 0 28px;direction:ltr}
+.deck-pick{aspect-ratio: .70;min-width:0;border:2px solid #fff8e8;outline:1px solid #c9b789;border-radius:7px;background:repeating-linear-gradient(45deg,#285344 0 4px,#315f50 4px 8px);box-shadow:0 3px 8px #172d2522;cursor:pointer;position:relative;transition:transform .18s,opacity .18s}
+.deck-pick:before{content:"✦";position:absolute;inset:4px;border:1px solid #d6b875;border-radius:4px;color:#e3c681;display:grid;place-items:center;font-size:clamp(10px,1.5vw,17px)}
+.deck-pick:hover:not(:disabled){transform:translateY(-5px)}
+.deck-pick:disabled{cursor:default;opacity:.28;filter:grayscale(1)}
+.deck-pick.selected{opacity:.42;transform:scale(.94);outline:2px solid var(--gold)}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:26px 0 20px}
 .slot{min-width:0;text-align:center}.slot-label{font-size:11px;color:var(--muted);margin-bottom:8px;min-height:22px}
 .playing-card{height:132px;perspective:700px;cursor:pointer;position:relative}.inner{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}.playing-card.flipped .inner{transform:rotateY(180deg)}
@@ -35,8 +41,8 @@ input{display:block;width:100%;max-width:520px;margin:0 auto 18px;padding:14px 1
 .result{background:#edf1e8;border:1px solid #d9e2d4;border-radius:18px;padding:20px;margin-top:20px}.result h3{margin:0 0 8px;font-size:17px}.result p{margin:0;color:#4d6155;line-height:2;font-size:14px}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
 footer{text-align:center;color:#9a978b;font-size:11px;padding:24px 0 0;line-height:2}
-@media(max-width:650px){.cards{gap:5px}.playing-card{height:105px}.slot-label{font-size:9px}.rank{font-size:18px}.suit{font-size:21px}.mini{font-size:8px}.meanings{grid-template-columns:1fr}.panel{border-radius:18px;padding:18px 12px}.deck{height:155px}.deck-card{height:140px;width:98px}}
-@media(max-width:380px){.playing-card{height:88px}.slot-label{font-size:8px}.rank{font-size:16px}.suit{font-size:18px}}
+@media(max-width:650px){.deck-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.cards{gap:5px}.playing-card{height:105px}.slot-label{font-size:9px}.rank{font-size:18px}.suit{font-size:21px}.mini{font-size:8px}.meanings{grid-template-columns:1fr}.panel{border-radius:18px;padding:18px 12px}.deck{height:155px}.deck-card{height:140px;width:98px}}
+@media(max-width:380px){.deck-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.playing-card{height:88px}.slot-label{font-size:8px}.rank{font-size:16px}.suit{font-size:18px}}
 </style>
 </head>
 <body>
@@ -54,10 +60,11 @@ footer{text-align:center;color:#9a978b;font-size:11px;padding:24px 0 0;line-heig
 <div class="kicker">مرحله دوم · انتخاب کارت</div><h2 class="section-title">هفت کارت برای نیت تو</h2>
 <p class="desc" id="drawText">با تمرکز روی نیتت، کارت‌ها را یکی‌یکی انتخاب کن. هر کارت فقط یک‌بار انتخاب می‌شود.</p>
 <div class="progress" id="progress"></div>
-<div class="deck-area"><div class="deck" aria-label="دسته کارت پاسور"><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div><div class="deck-card"></div></div><div id="counter">۰ از ۷ کارت انتخاب شده</div></div>
+<div class="deck-area"><div id="counter">۰ از ۷ کارت انتخاب شده</div></div>
+<div class="deck-grid" id="deckGrid" aria-label="۵۲ کارت پشت‌ورو"></div>
 <div class="cards" id="slots"></div>
 <div class="center"><button class="btn" id="reveal" disabled>برگرداندن و دیدن تعبیر کارت‌ها</button></div>
-<p class="note">برای انتخاب، روی جایگاه بعدی کارت بزن.</p>
+<p class="note">برای انتخاب، از بین ۵۲ کارت پشت‌ورو روی هر کارتی که دوست داری بزن. هفت کارت را یکی‌یکی انتخاب کن.</p>
 </section>
 <section class="step" id="reading">
 <div class="kicker">مرحله سوم · تعبیر فال</div><h2 class="section-title">پیام هفت کارت تو</h2>
@@ -99,8 +106,30 @@ const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function makeDeck(){deck=[];suits.forEach((s,si)=>ranks.forEach((r,ri)=>deck.push({suit:s,rank:r,id:si+'-'+ri})));for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}}
 function show(id){document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function cardMarkup(c,back=false){return `<div class="playing-card ${back?'':'flipped'}"><div class="inner"><div class="face back">✦</div><div class="face front ${c.suit.color}"><div class="rank">${c.rank.v}</div><div class="suit">${c.suit.symbol}</div><div class="mini">${c.rank.name} ${c.suit.name}</div></div></div></div>`;}
-function makeSlots(){ $('slots').innerHTML=positions.map((p,i)=>`<div class="slot"><div class="slot-label">${p}</div><div class="playing-card" data-index="${i}"><div class="inner"><div class="face back">✦</div><div class="face front"></div></div></div><div class="slot-num">${faNum(i+1)}</div></div>`).join('');$('slots').querySelectorAll('.playing-card').forEach(el=>el.addEventListener('click',()=>pickCard(Number(el.dataset.index))));updateProgress();}
-function pickCard(i){if(chosen.length>=7||chosen[i])return;let c=deck.pop();chosen[i]=c;const el=$('slots').querySelector(`[data-index="${i}"]`);el.querySelector('.front').innerHTML=`<div class="rank ${c.suit.color}">${c.rank.v}</div><div class="suit ${c.suit.color}">${c.suit.symbol}</div><div class="mini">${c.rank.name} ${c.suit.name}</div>`;el.classList.add('flipped');updateProgress();if(chosen.filter(Boolean).length===7){$('reveal').disabled=false;$('drawText').textContent='هر هفت کارت انتخاب شد. حالا کارت‌ها را برگردان و تعبیرشان را بخوان.';}}
+function makeSlots(){
+  $('slots').innerHTML=positions.map((p,i)=>`<div class="slot"><div class="slot-label">${p}</div><div class="playing-card" id="slot-${i}"><div class="inner"><div class="face back">✦</div><div class="face front"></div></div></div><div class="slot-num">${faNum(i+1)}</div></div>`).join('');
+  $('deckGrid').innerHTML=deck.map((c,i)=>`<button class="deck-pick" type="button" aria-label="انتخاب کارت پشت‌ورو ${i+1}" data-card="${c.id}"></button>`).join('');
+  $('deckGrid').querySelectorAll('.deck-pick').forEach(el=>el.addEventListener('click',()=>pickCard(el.dataset.card,el)));
+  updateProgress();
+}
+function pickCard(cardId,button){
+  if(chosen.filter(Boolean).length>=7 || button.disabled)return;
+  const c=deck.find(x=>x.id===cardId);
+  if(!c)return;
+  const index=chosen.filter(Boolean).length;
+  chosen[index]=c;
+  button.classList.add('selected');
+  button.disabled=true;
+  const slot=$('slot-'+index);
+  slot.querySelector('.front').innerHTML=`<div class="rank ${c.suit.color}">${c.rank.v}</div><div class="suit ${c.suit.color}">${c.suit.symbol}</div><div class="mini">${c.rank.name} ${c.suit.name}</div>`;
+  slot.classList.add('flipped');
+  updateProgress();
+  if(chosen.filter(Boolean).length===7){
+    $('reveal').disabled=false;
+    $('drawText').textContent='هفت کارتت انتخاب شد. حالا می‌توانی تعبیرشان را ببینی.';
+    $('deckGrid').querySelectorAll('.deck-pick:not(:disabled)').forEach(el=>el.disabled=true);
+  }
+}
 function updateProgress(){let n=chosen.filter(Boolean).length;$('progress').innerHTML=Array.from({length:7},(_,i)=>`<span class="dot ${i<n?'done':''}"></span>`).join('');$('counter').textContent=`${faNum(n)} از ۷ کارت انتخاب شده`;}
 function interpret(c,i){let suitText=c.suit.themes[i%3];return `${c.rank.meaning} در زمینه ${c.suit.name}، پیام کارت به ${suitText} اشاره دارد. این جایگاه می‌گوید ${positionAdvice[i]}`;}
 const positionAdvice=[
